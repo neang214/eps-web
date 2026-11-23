@@ -12,7 +12,7 @@ const homeMeta = pageMetadata({
 export const metadata: Metadata = {
   ...homeMeta,
   title: {
-    absolute: "EPS-TOPIK Go — Korean Exam Prep (CBT & UBT), Vocab & Mock Tests",
+    absolute: "EPS TOPIK: Korean Exam Prep — CBT & UBT Practice, Vocab & Mock Tests",
   },
 };
 

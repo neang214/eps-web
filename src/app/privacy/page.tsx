@@ -4,7 +4,7 @@ import { pageMetadata } from "../../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "Privacy policy for EPS-TOPIK Go web and mobile study apps.",
+  description: "Privacy policy for EPS TOPIK: Korean Exam Prep web and mobile study apps.",
   path: "/privacy",
 });
 

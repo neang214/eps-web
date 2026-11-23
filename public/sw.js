@@ -1,4 +1,4 @@
-/* EPS-TOPIK Go service worker.
+/* EPS TOPIK: Korean Exam Prep service worker.
  * - Audio is served from the "eps-audio" cache, filled when the learner taps Download in Settings.
  * - Fonts are cached on first use.
  * - Static Next.js pages use network-first navigation so SSR/pre-rendered pages stay fresh while working offline.

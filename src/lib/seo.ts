@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://eps-prep.pages.dev";
-export const SITE_NAME = "EPS-TOPIK Go";
-export const SITE_TITLE = "EPS-TOPIK Go — Korean Exam Prep, CBT & UBT Practice, Vocab & Mock Tests";
+export const SITE_NAME = "EPS TOPIK: Korean Exam Prep";
+export const SITE_TITLE = "EPS TOPIK: Korean Exam Prep — CBT & UBT Practice, Vocab & Mock Tests";
 export const SITE_DESCRIPTION =
   "Free bilingual (English & Khmer) EPS-TOPIK Korean exam preparation: Hangul, Korean numbers, industry vocabulary with audio, grammar lessons, CBT & UBT practice sets, timed mock exams, and Skill Test & Interview prep.";
 
 export const DEFAULT_KEYWORDS = [
   "EPS-TOPIK",
   "EPS TOPIK",
-  "EPS-TOPIK Go",
+  "EPS TOPIK: Korean Exam Prep",
   "EPS Prep",
   "EPS Study",
   "Korean Exam Prep",

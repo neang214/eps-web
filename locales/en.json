@@ -1,5 +1,5 @@
 {
-  "app": { "name": "EPS-TOPIK Go", "tagline": "Study for the EPS-TOPIK Korean test" },
+  "app": { "name": "EPS TOPIK: Korean Exam Prep", "tagline": "Study for the EPS-TOPIK Korean test" },
   "nav": {
     "home": "Home", "lessons": "Lessons", "vocab": "Words", "practice": "Practice", "exam": "Mock exam",
     "more": "More", "settings": "Settings", "about": "About", "privacy": "Privacy policy",

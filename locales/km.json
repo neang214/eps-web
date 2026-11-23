@@ -1,5 +1,5 @@
 {
-  "app": { "name": "EPS-TOPIK Go", "tagline": "រៀនសម្រាប់ការប្រឡងភាសាកូរ៉េ EPS-TOPIK" },
+  "app": { "name": "EPS TOPIK: Korean Exam Prep", "tagline": "រៀនសម្រាប់ការប្រឡងភាសាកូរ៉េ EPS-TOPIK" },
   "nav": {
     "home": "ទំព័រដើម", "lessons": "មេរៀន", "vocab": "ពាក្យ", "practice": "ហាត់ប្រាណ", "exam": "ប្រឡងសាកល្បង",
     "more": "ផ្សេងៗ", "settings": "ការកំណត់", "about": "អំពី", "privacy": "គោលការណ៍ឯកជនភាព",
