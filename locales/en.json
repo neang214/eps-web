@@ -24,7 +24,15 @@
   "home": {
     "due": "Words to review", "lastMock": "Last mock exam", "noMock": "No attempts yet",
     "lessonsDone": "Lessons completed", "reviewNow": "Start review", "takeMock": "Take a mock exam",
-    "continueExam": "Continue your exam", "mistakes": "Mistakes to retry", "interview": "Skill & Interview"
+    "continueExam": "Continue your exam", "mistakes": "Mistakes to retry", "interview": "Skill & Interview",
+    "seoTitle": "EPS-TOPIK Korean Exam Prep (CBT & UBT) — English & Khmer",
+    "seoBody": "Free study platform for the EPS-TOPIK Korean proficiency test. Practice Reading and Listening CBT & UBT mock exams, Hangul alphabet & numbers, industry-specific Korean vocabulary with audio, grammar patterns, and Stage 2 Skill Test & Interview preparation for Cambodia and international candidates.",
+    "seoHangul": "Hangul & Numbers",
+    "seoWords": "Industry Vocabulary",
+    "seoGrammar": "Korean Grammar",
+    "seoPractice": "CBT & UBT Practice",
+    "seoExam": "Timed Mock Exam",
+    "seoInterview": "Skill Test & Interview"
   },
   "backup": {
     "title": "Backup", "save": "Save a backup", "saved": "Backup saved. Keep the file safe. You can load it again in Settings.",

@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Check, X as XIcon, Flag, Languages } from "lucide-react";
 import { pick } from "../lib/i18n";

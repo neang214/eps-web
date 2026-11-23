@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Flag, CheckCircle2, AlertCircle } from "lucide-react";
 import { apiPost } from "../lib/api";

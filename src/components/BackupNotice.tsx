@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { needsBackup, saveBackup, type BackupMode } from "../lib/backup";

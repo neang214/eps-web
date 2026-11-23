@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Play, Volume2, AlertCircle } from "lucide-react";
 import { useContent, useSettings } from "../store";

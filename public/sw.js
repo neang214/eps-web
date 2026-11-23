@@ -1,20 +1,15 @@
-/* EPS Study service worker.
- * - App shell (HTML, JS, CSS, icons) is precached at install. The build fills in the list below.
- * - Fonts are cached the first time they are used.
- * - Audio is served from the "eps-audio" cache, which the app fills only when the learner taps Download.
- *   Nothing else about the API is cached here: packs and exam rules are stored by the app in IndexedDB.
- * - A new version waits until the old one is no longer in use, so an exam in progress is never interrupted.
+/* EPS-TOPIK Go service worker.
+ * - Audio is served from the "eps-audio" cache, filled when the learner taps Download in Settings.
+ * - Fonts are cached on first use.
+ * - Static Next.js pages use network-first navigation so SSR/pre-rendered pages stay fresh while working offline.
  */
-const VERSION = "__BUILD_ID__";
+const VERSION = "eps-next-1";
 const SHELL_CACHE = "eps-shell-" + VERSION;
 const FONT_CACHE = "eps-fonts";
 const AUDIO_CACHE = "eps-audio";
-// ignoreVary is used on every lookup: some servers send "Vary: Origin", which would otherwise make
-// module-script requests miss the precached copy.
-const PRECACHE = [/*__PRECACHE__*/];
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(PRECACHE)));
+self.addEventListener("install", () => {
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -37,7 +32,7 @@ async function rangedResponse(request, cached) {
   let end = size - 1;
   if (m) {
     if (m[1] === "" && m[2] !== "") {
-      start = Math.max(0, size - parseInt(m[2], 10)); // suffix range: last N bytes
+      start = Math.max(0, size - parseInt(m[2], 10));
     } else {
       start = m[1] ? parseInt(m[1], 10) : 0;
       end = m[2] ? Math.min(parseInt(m[2], 10), size - 1) : size - 1;
@@ -62,7 +57,6 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
 
-  // Downloaded audio: use the offline copy when there is one, otherwise go to the network (never store it here).
   if (url.pathname.startsWith("/api/public/audio/")) {
     event.respondWith(
       (async () => {
@@ -76,17 +70,8 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/")) return; // network only
+  if (url.pathname.startsWith("/api/")) return;
 
-  // Page loads: serve the cached shell straight away (it is small and versioned), so weak internet never blocks the app.
-  if (request.mode === "navigate") {
-    event.respondWith(
-      caches.open(SHELL_CACHE).then(async (cache) => (await cache.match("/index.html", { ignoreVary: true })) || fetch(request)),
-    );
-    return;
-  }
-
-  // Fonts: cache on first use.
   if (/\.(woff2?|ttf)$/.test(url.pathname)) {
     event.respondWith(
       caches.open(FONT_CACHE).then(async (cache) => {
@@ -100,8 +85,20 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Everything else from the shell: cache first, then network.
-  event.respondWith(
-    caches.open(SHELL_CACHE).then(async (cache) => (await cache.match(request, { ignoreVary: true })) || fetch(request)),
-  );
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
+          }
+          return res;
+        })
+        .catch(async () => {
+          const cache = await caches.open(SHELL_CACHE);
+          return (await cache.match(request, { ignoreVary: true })) || (await cache.match("/", { ignoreVary: true })) || Response.error();
+        }),
+    );
+  }
 });

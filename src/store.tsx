@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { kvGet, kvSet, uuid } from "./lib/db";
 import { makeT, type TFn } from "./lib/i18n";

@@ -2,9 +2,11 @@
   "compilerOptions": {
     "target": "ES2020",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "allowJs": true,
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "jsx": "react-jsx",
+    "jsx": "preserve",
+    "incremental": true,
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -13,7 +15,11 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "noEmit": true,
-    "types": ["vite/client", "node"]
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["src", "locales", "vite.config.ts"]
+  "include": ["next-env.d.ts", "src", "locales", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", "e2e", "dist", "out"]
 }

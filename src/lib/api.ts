@@ -1,6 +1,6 @@
 export const API_BASE: string =
-  (import.meta.env.VITE_API_BASE as string | undefined) ??
-  (import.meta.env.PROD ? "https://eps-study-api.onrender.com" : "");
+  process.env.NEXT_PUBLIC_API_BASE ??
+  (process.env.NODE_ENV === "test" ? "" : "https://eps-study-api.onrender.com");
 
 export const apiUrl = (p: string) => `${API_BASE}${p}`;
 /**
@@ -27,5 +27,9 @@ export async function apiJson<T>(path: string, timeoutMs?: number): Promise<T> {
 }
 
 export async function apiPost(path: string, body: unknown): Promise<Response> {
-  return apiFetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  return apiFetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: jsonEncode(body) });
+}
+
+function jsonEncode(body: unknown): string {
+  return JSON.stringify(body);
 }

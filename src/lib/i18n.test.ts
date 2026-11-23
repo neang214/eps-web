@@ -110,7 +110,7 @@ describe("no hard-coded UI text", () => {
 
   it("pages and components contain no literal words between tags", () => {
     const found: string[] = [];
-    const files = [...sourceFiles(path.join(srcDir, "pages")), ...sourceFiles(path.join(srcDir, "components")), path.join(srcDir, "App.tsx")];
+    const files = [...sourceFiles(path.join(srcDir, "views")), ...sourceFiles(path.join(srcDir, "components")), ...sourceFiles(path.join(srcDir, "app"))];
     expect(files.length).toBeGreaterThan(10);
     for (const file of files) {
       fs.readFileSync(file, "utf8")

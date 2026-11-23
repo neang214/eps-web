@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { X as CloseIcon, Loader2 } from "lucide-react";
 import { useSettings } from "../store";
