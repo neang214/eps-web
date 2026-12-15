@@ -9,7 +9,7 @@ import { useContent, useSettings } from "../store";
 import { Ko, PageTitle, Tr } from "../components/ui";
 import { GRAMMAR_CATEGORIES, type GrammarPattern } from "../types";
 
-const LEVELS: LevelFilter[] = ["all", 1, 2, 3];
+const LEVELS: LevelFilter[] = ["all", 1, 2];
 const CATEGORIES: CategoryFilter[] = ["all", ...GRAMMAR_CATEGORIES];
 
 const pickLang = (g: GrammarPattern, field: "title" | "form" | "explanation", lang: "km" | "en") =>
@@ -43,7 +43,7 @@ export default function GrammarPage() {
           <input type="search" className="field" placeholder={t("grammar.search")} value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t("grammar.levelFilter")}>
-          {LEVELS.map((l) => (
+          {(grammar.some((g) => g.level === 3) ? (["all", 1, 2, 3] as LevelFilter[]) : LEVELS).map((l) => (
             <button key={String(l)} type="button" aria-pressed={level === l} onClick={() => setLevel(l)} className={chip(level === l)}>
               {l === "all" ? t("grammar.all") : t("grammar.level", { n: l })}
             </button>
